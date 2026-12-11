@@ -1,0 +1,12 @@
+[package]
+name = "jvlang-relay-failover"
+version = "0.1.0"
+edition = "2021"
+description = "Read-only LLM API relay uptime & 429/502/524 failover circuit-breaker helper powered by jvlangai.com/alive daily telemetry (775 relays monitored)."
+license = "MIT"
+repository = "https://github.com/2EU55/rust-llm-relay-failover-kit"
+homepage = "https://jvlangai.com/alive?utm_source=crates_io&utm_medium=rust_sdk&utm_campaign=failover_kit"
+keywords = ["llm", "openai", "claude", "api-gateway", "failover"]
+categories = ["api-bindings", "command-line-utilities", "web-programming"]
+
+[dependencies]

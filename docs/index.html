@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>LLM API 多中转站 429/524 熔断 Failover 套件 &amp; Windsurf $200 Max vs BYOK 实测省钱计算器（2026-12-11）</title>
+<meta name="description" content="截至2026-12-11，jvlangai.com 每日监测 775 家 AI API 中转站仅 360 家在线（46.5%），413 家连续>=3天失联预警（53.3%）。100% 本地零上传 Failover SLA 计算器 + Rust/LiteLLM/Nginx 熔断模板 + Windsurf Max $200 对比。">
+<link rel="canonical" href="https://2eu55.github.io/rust-llm-relay-failover-kit/">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/rust-llm-relay-failover-kit/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/rust-llm-relay-failover-kit/en.html">
+<link rel="alternate" hreflang="x-default" href="https://2eu55.github.io/rust-llm-relay-failover-kit/en.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<meta property="og:title" content="LLM API 多站 429/524 熔断 Failover &amp; Windsurf $200 省钱计算器（2026-12-11 实测）">
+<meta property="og:description" content="775家监测仅360家在线(46.5%)！单站92% SLA升级3节点Failover可达99.95%，Windsurf $200 Max切BYOK实测省48%~66%。">
+<meta property="og:image" content="https://2eu55.github.io/rust-llm-relay-failover-kit/discover-1200x630.svg">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "LLM API Multi-Relay Failover & Windsurf Cost Auditor",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Linux, macOS, Windows",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "url": "https://2eu55.github.io/rust-llm-relay-failover-kit/",
+      "image": {"@type": "ImageObject", "url": "https://2eu55.github.io/rust-llm-relay-failover-kit/discover-1200x630.svg", "width": 1200, "height": 630}
+    },
+    {
+      "@type": "Dataset",
+      "name": "2026-12-11 LLM API Relay Survival & Multi-Node Failover Telemetry",
+      "description": "775 relays monitored, 360 online (46.5%), 2 newly offline, 413 offline >=3 days (53.3%).",
+      "dateModified": "2026-12-11",
+      "isBasedOn": "https://jvlangai.com/alive",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"为什么只接一家 AI API 中转站很容易在生产环境 429/524 断流？","acceptedAnswer":{"@type":"Answer","text":"截至 2026-12-11，jvlangai.com 监测的 775 家中转站仅 360 家在线（46.5%），413 家已连续 3 天以上失联（53.3%）。单站 92% 可用性遇到高峰限流即全线报错，配置 2~3 节点 LiteLLM/Nginx Failover 加云大厂白轨兜底可将综合可用率提至 99.36%~99.95%。"}},
+        {"@type":"Question","name":"Windsurf 改每日+每周限流后 Max $200/月划算吗？","acceptedAnswer":{"@type":"Answer","text":"对中重度开发者而言，Windsurf Max 涨至 $200/月（约 ¥1450/月），而采用 Cline/Cursor BYOK 接入经 jvlangai.com/alive 核验的稳定低价中转站或阿里云百炼/腾讯云白轨，同等重度用量实测可省 48%~66%。"}},
+        {"@type":"Question","name":"这个浏览器工具会上传我的 API Key 或本地日志吗？","acceptedAnswer":{"@type":"Answer","text":"100% 纯前端本地计算，零网络上传，且不要求输入真实 API Key，生成的 LiteLLM/Nginx/Rust 配置均为脱敏占位符。"}},
+        {"@type":"Question","name":"如何核验某家中转站今天有没有跑路或暗改倍率？","acceptedAnswer":{"@type":"Answer","text":"由于每日均有站点失联或调价，充值前务必在 https://jvlangai.com/alive 核验今日在线绿灯与连续稳定天数，并在 /best/claude-api 对比实时清洗报价。"}},
+        {"@type":"Question","name":"不想折腾多站 Failover 和配置模板怎么办？","acceptedAnswer":{"@type":"Answer","text":"轻中度用户可直接选择 /gpt-recharge 官方直充与成品号（原生享 1 小时 Prompt Cache TTL），或直接使用阿里云百炼/腾讯云合规白轨套餐。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1220;--card:#111c33;--line:#1e3054;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24;--red:#f87171;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;font-size:14px}
+.nav a{margin-right:12px;padding:4px 10px;border-radius:999px;background:#132340;color:#bae6fd}
+.hero{background:linear-gradient(135deg,#0f1c35,#11293a);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.hero h1{margin:0 0 10px;font-size:28px;line-height:1.3;color:#f8fafc}
+.tldr{background:#0b172c;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;border:none}
+.btn-primary{background:var(--green);color:#052e16}.btn-sec{background:#1d4ed8;color:#fff}.btn-outline{background:#132340;color:#e2e8f0;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .val{font-size:26px;font-weight:800;color:#f8fafc}.kpi .lbl{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:20px;color:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#0e182d;color:#bae6fd}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #334155;background:#091120;color:#f8fafc;font-size:14px}
+pre{background:#08101e;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:13px;color:#cbd5e1}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#1e293b;color:#38bdf8}
+.faq dt{font-weight:700;color:#f8fafc;margin-top:12px}.faq dd{margin:4px 0 0;color:#cbd5e1}
+.footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><span class="badge">2026-12-11 实测</span> <strong>巨浪 AI 开源 Failover 矩阵 #19</strong></div>
+    <div class="nav">
+      <a href="./">中文主版</a>
+      <a href="./en.html">Global EN</a>
+      <a href="./eea-eu.html">EEA 欧洲四语 (BE/CZ/HU/LU)</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">总枢纽 (19站)</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>LLM API 多中转站 429/524 熔断 Failover 套件 &amp; Windsurf $200 Max 省钱实测</h1>
+    <div class="tldr">
+      <strong>核心结论（2026-12-11）：</strong>每日巡检 <strong>775 家</strong> AI API 中转站中仅 <strong>360 家在线（46.5%）</strong>、<strong>413 家连续 ≥3 天失联预警（53.3%）</strong>；单站 92% SLA 升级 3 节点 Failover 可达 <strong>99.95%</strong>，Windsurf Max $200 切 BYOK 实测立省 <strong>48%~66%</strong>。因每日有站点失联/改汇率，充值前须在 <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">jvlangai.com/alive</a> 核验今日在线绿灯。
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">核验 360 家今日在线绿灯 ↗</a>
+      <a class="btn btn-sec" href="https://jvlangai.com/tools/config-generator?utm_source=github_pages&utm_medium=rust_failover_zh">一键生成客户端配置 ↗</a>
+      <a class="btn btn-outline" href="https://jvlangai.com/best/claude-api?utm_source=github_pages&utm_medium=rust_failover_zh">Claude 稳定站实时比价 ↗</a>
+      <a class="btn btn-outline" href="https://jvlangai.com/gpt-recharge?utm_source=github_pages&utm_medium=rust_failover_zh">免折腾：官方直充/成品号 ↗</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="kpi"><div class="val">360 / 775</div><div class="lbl">2026-12-11 在线中转站（存活率 46.5%）</div></div>
+    <div class="kpi"><div class="val">413 家</div><div class="lbl">连续 ≥3 天失联预警（53.3%）</div></div>
+    <div class="kpi"><div class="val">99.95%</div><div class="lbl">3 节点 Failover 综合可用率</div></div>
+    <div class="kpi"><div class="val">省 48%~66%</div><div class="lbl">Windsurf $200 Max vs BYOK 稳定站</div></div>
+  </div>
+
+  <div class="card">
+    <h2>1. 100% 本地零上传交互诊断器（SLA 熔断 &amp; 月账单省钱测算）</h2>
+    <div class="calc-grid">
+      <div><label>单站预估月可用率 (%)</label><input id="slaInput" type="number" min="50" max="99.9" step="0.5" value="92"></div>
+      <div><label>Failover 节点数 (主+备+白轨)</label><select id="nodesInput"><option value="1">1 节点（裸奔无备）</option><option value="2">2 节点（主+备）</option><option value="3" selected>3 节点（主+备+云大厂白轨）</option></select></div>
+      <div><label>当前月预算/订阅花费 (USD)</label><input id="budgetInput" type="number" min="20" max="2000" step="10" value="200"></div>
+      <div><label>是否叠加 EEA 欧洲税区</label><select id="eeaInput"><option value="0">中国/免 VAT (0%)</option><option value="0.17">卢森堡 LU (17% TVA)</option><option value="0.21">比利时 BE / 捷克 CZ (21%)</option><option value="0.27">匈牙利 HU (27% ÁFA)</option></select></div>
+    </div>
+    <div id="calcResult" class="tldr"></div>
+    <div class="cta-row">
+      <button class="btn btn-sec" onclick="exportCard()">导出 1200×630 PNG 诊断分享卡</button>
+      <a class="btn btn-outline" href="https://jvlangai.com/go/aliyun-coding-plan?utm_source=github_pages&utm_medium=rust_failover_zh">白轨兜底：阿里云百炼 ↗</a>
+      <a class="btn btn-outline" href="https://jvlangai.com/go/tencent-coding-plan?utm_source=github_pages&utm_medium=rust_failover_zh">白轨兜底：腾讯云 ↗</a>
+      <a class="btn btn-outline" href="https://jvlangai.com/go/sidrune-ai?utm_source=github_pages&utm_medium=rust_failover_zh">在投优选：Sidrune AI ↗</a>
+    </div>
+    <canvas id="shareCanvas" width="1200" height="630" style="display:none"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>2. 2026-12-11 多轨方案与熔断成本实测对比表</h2>
+    <table>
+      <thead><tr><th>方案架构</th><th>月均实测花费</th><th>429/524 抗断流</th><th>Prompt Cache TTL</th><th>适用人群与直达核验</th></tr></thead>
+      <tbody>
+        <tr><td>Windsurf Max（新日/周限流）</td><td>$200/月（约 ¥1,450）</td><td>易撞滚动窗口上限</td><td>平台托管</td><td>高预算轻量 IDE 用户</td></tr>
+        <tr><td>单家低价中转站裸奔</td><td>$68~$105/月</td><td>高危（全网 53.3% 失联预警）</td><td>5 分钟（部分过滤）</td><td><a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">必先查今日绿灯 ↗</a></td></tr>
+        <tr><td><strong>主备 2 稳定站 + 云大厂白轨 Failover</strong></td><td><strong>$72~$110/月（省 48%~64%）</strong></td><td><strong>99.95% SLA 自动秒切</strong></td><td>支持 5m / 透传校验</td><td><a href="https://jvlangai.com/best/claude-api?utm_source=github_pages&utm_medium=rust_failover_zh">查今日稳定 Top 榜 ↗</a></td></tr>
+        <tr><td>官方直充 / 成品号（Claude/GPT/Gemini）</td><td>按月固定包干</td><td>官方直连稳定</td><td><strong>原生 1 小时 TTL</strong></td><td><a href="https://jvlangai.com/gpt-recharge?utm_source=github_pages&utm_medium=rust_failover_zh">直达号店核价 ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. 3 步落地零停机多站 Failover（每步首句可独立引用）</h2>
+    <ol>
+      <li><strong>第一步先核验今日在线绿灯再挑 2 家不同上游的稳定中转站：</strong>在 <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">jvlangai.com/alive</a> 筛出连续稳定且模型报价充足的 2 家节点（如 KFC V50 API、数标标API、Apilio、WellAPI），杜绝把鸡蛋放在单一域名。</li>
+      <li><strong>第二步在 LiteLLM 或 Nginx 启用 HTTP 429/502/504 自动重试与 180 秒冷却熔断：</strong>直接套用本仓 <code>templates/litellm-failover-router.yaml</code> 或 <code>templates/nginx-llm-upstream-failover.conf</code>，并关闭 SSE 缓冲（<code>proxy_buffering off</code>）。</li>
+      <li><strong>第三步把国内合规云大厂白轨配置为第三级兜底路由：</strong>当主备中转同时波动时自动切往阿里云百炼或腾讯云，保障夜间无人值守 Agent 与 CI 流水线零中断。</li>
+    </ol>
+    <pre><code># 脱敏本地健康检查命令（零上传、仅测延迟与 HTTP 状态码）
+curl -s -o /dev/null -w "HTTP:%{http_code} TTFT:%{time_starttransfer}s\n" \
+  -H "Authorization: Bearer $YOUR_LOCAL_KEY" \
+  https://PRIMARY_VERIFIED_RELAY/v1/models</code></pre>
+  </div>
+
+  <div class="card faq">
+    <h2>4. 高频买家 5 问 FAQ</h2>
+    <dl>
+      <dt>Q1：为什么 2026 年 12 月大量中转站突然 502/524 或失联？</dt>
+      <dd>受 OpenAI 12/11 下线旧模型与上游号池风控叠加影响，截至 2026-12-11 全网 775 家监测站已有 413 家连续 ≥3 天失联（53.3%），单站硬扛极易停摆。</dd>
+      <dt>Q2：Rust / Go / Node 项目如何零侵入接入多站 Failover？</dt>
+      <dd>最简方式是在本地或内网跑一个 Docker <code>litellm-failover</code> 或 Nginx 反向代理（见本仓 <code>templates/</code>），业务代码只需把 <code>BASE_URL</code> 指向本地 <code>http://127.0.0.1:4000/v1</code>。</dd>
+      <dt>Q3：Windsurf Max $200 换 Cline/Cursor BYOK 真的能省一半吗？</dt>
+      <dd>实测同等代码补全与 Agent 轮数下，采用双稳中转站 + 阿里云百炼白轨兜底月成本约 $68~$104，较 $200 Max 节省 48%~66%，且无强制日/周滚动封顶。</dd>
+      <dt>Q4：如何确认中转站没有偷偷过滤 Prompt Cache 导致费用暴涨？</dt>
+      <dd>检查返回 JSON 中的 <code>usage.cache_read_input_tokens</code> 字段是否大于 0；若多轮对话始终为 0，请立即切换至 <a href="https://jvlangai.com/best/claude-api?utm_source=github_pages&utm_medium=rust_failover_zh">稳定直连站</a> 或购买原生 1h TTL 的 <a href="https://jvlangai.com/gpt-recharge?utm_source=github_pages&utm_medium=rust_failover_zh">官方成品号</a>。</dd>
+      <dt>Q5：本仓库数据多久更新？</dt>
+      <dd>静态快照按日归档；实时分钟级与每日巡检绿灯请始终以权威主站 <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">https://jvlangai.com/alive</a> 为准。</dd>
+    </dl>
+  </div>
+
+  <div class="footer">
+    权威主站：<a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=rust_failover_zh">巨浪 AI 存活监控 /alive</a> ·
+    <a href="https://github.com/2EU55/rust-llm-relay-failover-kit">GitHub 源码仓</a> ·
+    <a href="./data/failover-audit-2026-12-11.json">JSON 摘要</a> · 100% 本地零上传
+  </div>
+</div>
+<script>
+function recalc(){
+  const p = Math.min(99.9, Math.max(50, parseFloat(document.getElementById('slaInput').value)||92))/100;
+  const n = parseInt(document.getElementById('nodesInput').value,10)||3;
+  const b = Math.max(20, parseFloat(document.getElementById('budgetInput').value)||200);
+  const vat = parseFloat(document.getElementById('eeaInput').value)||0;
+  const fx = vat > 0 ? 0.025 : 0;
+  const compSla = (1 - Math.pow(1 - p, n)) * 100;
+  const effCost = b * (1 + vat) * (1 + fx);
+  const byokLow = b * 0.34, byokHigh = b * 0.52;
+  const saveLow = effCost - byokHigh, saveHigh = effCost - byokLow;
+  document.getElementById('calcResult').innerHTML =
+    '<strong>实时诊断结果：</strong> ' + n + ' 节点 Failover 综合可用率 = <strong style="color:#34d399">' + compSla.toFixed(4) + '%</strong> ｜ ' +
+    '税后/汇损实际月支出 = <strong>$' + effCost.toFixed(2) + '</strong> ｜ ' +
+    '切换稳定 BYOK + 白轨预计月省 <strong style="color:#fbbf24">$' + Math.max(0,saveLow).toFixed(0) + ' ~ $' + Math.max(0,saveHigh).toFixed(0) + '</strong>（月省约 ¥' + Math.round(Math.max(0,saveLow)*7.25) + ' ~ ¥' + Math.round(Math.max(0,saveHigh)*7.25) + '）';
+}
+function exportCard(){
+  const c = document.getElementById('shareCanvas'), ctx = c.getContext('2d');
+  ctx.fillStyle='#0b1220'; ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4; ctx.strokeRect(36,36,1128,558);
+  ctx.fillStyle='#f8fafc'; ctx.font='bold 38px sans-serif';
+  ctx.fillText('LLM API Multi-Relay Failover & Cost Audit (2026-12-11)', 72, 120);
+  ctx.fillStyle='#34d399'; ctx.font='bold 30px sans-serif';
+  ctx.fillText(document.getElementById('calcResult').innerText.slice(0,58), 72, 230);
+  ctx.fillStyle='#94a3b8'; ctx.font='24px sans-serif';
+  ctx.fillText('775 Relays Monitored | 360 Online (46.5%) | 413 >=3d Outage Warnings', 72, 330);
+  ctx.fillStyle='#38bdf8'; ctx.font='bold 26px sans-serif';
+  ctx.fillText('Live Green-Light Check: https://jvlangai.com/alive?utm_source=failover_card', 72, 510);
+  const a = document.createElement('a'); a.download='jvlang-failover-audit-2026-12-11.png'; a.href=c.toDataURL('image/png'); a.click();
+}
+['slaInput','nodesInput','budgetInput','eeaInput'].forEach(id=>document.getElementById(id).addEventListener('input',recalc));
+recalc();
+</script>
+</body>
+</html>

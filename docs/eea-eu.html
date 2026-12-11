@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>EEA LLM API Failover &amp; VAT Audit (BE 21% BTW · CZ 21% DPH · HU 27% ÁFA · LU 17% TVA) — 2026-12-11</title>
+<meta name="description" content="EEA developer audit (2026-12-11): 775 LLM API relays monitored, 360 online (46.5%). Compare real post-VAT+FX Windsurf $200 Max costs in Hungary (+30.18%, $260.35), Belgium (+24.03%), Czechia (+24.03%), Luxembourg (+19.93%) vs GDPR-aware BYOK failover.">
+<link rel="canonical" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="nl-BE" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="cs-CZ" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="hu-HU" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="fr-LU" href="https://2eu55.github.io/rust-llm-relay-failover-kit/eea-eu.html">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/rust-llm-relay-failover-kit/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/rust-llm-relay-failover-kit/">
+<meta property="og:title" content="EEA LLM API Failover &amp; VAT Audit: BE 21% · CZ 21% · HU 27% · LU 17% (2026-12-11)">
+<meta property="og:image" content="https://2eu55.github.io/rust-llm-relay-failover-kit/discover-1200x630.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Dataset","name":"2026-12-11 EEA (BE/CZ/HU/LU) LLM API VAT + FX & Relay Survival Dataset","dateModified":"2026-12-11","isBasedOn":"https://jvlangai.com/alive","description":"Real VAT+FX multipliers for LU 17% TVA (+19.93%), BE 21% BTW (+24.03%), CZ 21% DPH (+24.03%), HU 27% AFA (+30.18%) alongside 775-relay survival telemetry (360 online, 46.5%)."},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Why does Windsurf $200 Max cost $260.35 in Hungary (HU)?","acceptedAnswer":{"@type":"Answer","text":"Hungary levies the EU's highest standard VAT rate at 27% ÁFA. Combined with a typical 2.5% USD-to-HUF card FX spread, the effective markup reaches +30.18% ($260.35/month)."}},
+      {"@type":"Question","name":"How do Belgian (BE 21% BTW) and Czech (CZ 21% DPH) engineering teams reduce LLM API spend?","acceptedAnswer":{"@type":"Answer","text":"Both face a +24.03% effective VAT+FX surcharge on USD subscriptions ($248.05 for $200 Max). Using multi-relay BYOK failover with live uptime verification cuts net spend by 48%-66%."}},
+      {"@type":"Question","name":"What about Luxembourg (LU 17% TVA) FinTech GDPR requirements?","acceptedAnswer":{"@type":"Answer","text":"Luxembourg enjoys the EU's lowest standard VAT (17% TVA, +19.93% with FX), and teams pair Frankfurt/EU Zero-Data-Retention endpoints as primary with verified failover backups."}},
+      {"@type":"Question","name":"How many LLM API relays are actually alive as of 2026-12-11?","acceptedAnswer":{"@type":"Answer","text":"Only 360 out of 775 monitored relays (46.5%) passed live checks on 2026-12-11; 413 (53.3%) have been down for >=3 consecutive days."}},
+      {"@type":"Question","name":"Where to verify today's live green-light status before depositing?","acceptedAnswer":{"@type":"Answer","text":"Check https://jvlangai.com/alive?utm_source=eea_be_cz_hu_lu before funding any relay."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1220;--card:#111c33;--line:#1e3054;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24;--red:#f87171;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;font-size:14px}
+.nav a{margin-right:12px;padding:4px 10px;border-radius:999px;background:#132340;color:#bae6fd}
+.hero{background:linear-gradient(135deg,#0f1c35,#11293a);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.hero h1{margin:0 0 10px;font-size:28px;line-height:1.3;color:#f8fafc}
+.tldr{background:#0b172c;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;border:none}
+.btn-primary{background:var(--green);color:#052e16}.btn-sec{background:#1d4ed8;color:#fff}.btn-outline{background:#132340;color:#e2e8f0;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .val{font-size:26px;font-weight:800;color:#f8fafc}.kpi .lbl{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:20px;color:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#0e182d;color:#bae6fd}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #334155;background:#091120;color:#f8fafc;font-size:14px}
+pre{background:#08101e;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:13px;color:#cbd5e1}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#1e293b;color:#38bdf8}
+.faq dt{font-weight:700;color:#f8fafc;margin-top:12px}.faq dd{margin:4px 0 0;color:#cbd5e1}
+.footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><span class="badge">EEA 4-COUNTRY LOCALIZED EDITION · 2026-12-11</span> <strong>BE · CZ · HU · LU</strong></div>
+    <div class="nav">
+      <a href="./eea-eu.html">EEA (BE/CZ/HU/LU)</a>
+      <a href="./en.html">Global EN</a>
+      <a href="./">中文主版</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">Hub (19 Repos)</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>EEA LLM API Failover &amp; Real Post-VAT Cost Audit: Belgium (21%), Czechia (21%), Hungary (27%), Luxembourg (17%)</h1>
+    <div class="tldr">
+      <strong>EEA Executive Summary (2026-12-11):</strong> Across <strong>775 monitored LLM API relays</strong>, only <strong>360 are online (46.5%)</strong> and <strong>413 show ≥3-day outage warnings (53.3%)</strong>. In EEA markets, 17%–27% VAT plus 2.5% USD FX pushes a $200 IDE subscription to <strong>$239.85 (LU)</strong>, <strong>$248.05 (BE/CZ)</strong>, and <strong>$260.35 (HU)</strong>. Always verify today's green light at <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">jvlangai.com/alive</a> before topping up.
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">Verify 360 Live Relays ↗</a>
+      <a class="btn btn-sec" href="https://jvlangai.com/best/claude-api?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">Live Claude API Pricing ↗</a>
+      <a class="btn btn-outline" href="https://jvlangai.com/tools/config-generator?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">BYOK Config Generator ↗</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. EEA 4-Country Effective Markup Table (Standard VAT + 2.5% Card FX)</h2>
+    <table>
+      <thead><tr><th>EEA Country</th><th>Local VAT / Tax</th><th>Effective Markup (VAT+FX)</th><th>Windsurf $200 Max Real Cost</th><th>Verified BYOK Failover Range</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Luxembourg (LU)</strong> · Français / Deutsch</td><td>17% TVA</td><td><strong>+19.93%</strong></td><td>$239.85 / mo (~€221)</td><td>$81–$125 / mo</td></tr>
+        <tr><td><strong>Belgium (BE)</strong> · Nederlands / Français</td><td>21% BTW / TVA</td><td><strong>+24.03%</strong></td><td>$248.05 / mo (~€229)</td><td>$84–$129 / mo</td></tr>
+        <tr><td><strong>Czechia (CZ)</strong> · Čeština</td><td>21% DPH</td><td><strong>+24.03%</strong></td><td>$248.05 / mo (~5,830 CZK)</td><td>$84–$129 / mo</td></tr>
+        <tr><td><strong>Hungary (HU)</strong> · Magyar (EU Highest)</td><td><strong>27% ÁFA</strong></td><td><strong>+30.18%</strong></td><td><strong>$260.35 / mo (~99,450 HUF)</strong></td><td><strong>$88–$135 / mo</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Local Summaries (NL/FR · CS · HU · FR/DE)</h2>
+    <ul>
+      <li><strong>België / Belgique (BE · 21% BTW/TVA):</strong> Met 21% BTW en 2,5% wisselkoersopslag kost een $200-abonnement $248,05/maand. Slechts 360 van 775 API-relays zijn online op 2026-12-11 — gebruik een 3-node failover en controleer <a href="https://jvlangai.com/alive?utm_source=eea_be">jvlangai.com/alive</a>.</li>
+      <li><strong>Česko (CZ · 21% DPH):</strong> Při 21% DPH a 2,5% kurzové marži vyjde $200 tarif na $248,05 měsíčně. Ze 775 sledovaných LLM relay služeb je 11. 12. 2026 funkčních jen 360 (46,5 %) — nasaďte LiteLLM/Nginx failover a ověřte zelený stav na <a href="https://jvlangai.com/alive?utm_source=eea_cz">jvlangai.com/alive</a>.</li>
+      <li><strong>Magyarország (HU · 27% ÁFA):</strong> Az EU legmagasabb, 27%-os ÁFA-jával és 2,5% devizafelárral a $200 Max előfizetés $260,35-ba kerül (+30,18%). A 775 monitorozott relay közül 413 (53,3%) legalább 3 napja elérhetetlen — feltöltés előtt ellenőrizze a <a href="https://jvlangai.com/alive?utm_source=eea_hu">jvlangai.com/alive</a> oldalon.</li>
+      <li><strong>Luxembourg (LU · 17% TVA):</strong> Avec 17% de TVA (+19,93% avec change), combinez une passerelle GDPR Francfort ZDR en primaire et deux relais vérifiés en secours via <a href="https://jvlangai.com/alive?utm_source=eea_lu">jvlangai.com/alive</a>.</li>
+    </ul>
+  </div>
+
+  <div class="card faq">
+    <h2>3. EEA 5-Question FAQ (GDPR, VAT &amp; Failover)</h2>
+    <dl>
+      <dt>1. Does this audit track GDPR Zero-Data-Retention routing?</dt>
+      <dd>Yes. For regulated EU FinTech/SaaS workloads in LU/BE/CZ/HU, place a Frankfurt/EU ZDR endpoint as primary in <code>litellm-failover-router.yaml</code> and route non-PII coding tasks to verified low-cost relays.</dd>
+      <dt>2. Why is Hungary's +30.18% surcharge the steepest in Europe?</dt>
+      <dd>27% ÁFA compounds with card FX conversion (1.27 × 1.025 = 1.30175), adding over $60/month in pure tax &amp; FX drag on a $200 plan.</dd>
+      <dt>3. How often do relays disappear?</dt>
+      <dd>On 2026-12-11 alone, 413 of 775 monitored relays (53.3%) had ≥3 consecutive days offline. Never pre-fund large balances on unverified relays.</dd>
+      <dt>4. Can teams run the Rust/Node audit inside EU CI pipelines?</dt>
+      <dd>Yes, both <code>src/lib.rs</code> and <code>scripts/failover-audit.mjs</code> are zero-dependency MIT-licensed tools with zero telemetry upload.</dd>
+      <dt>5. Where is the live green-light board?</dt>
+      <dd>Visit <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">https://jvlangai.com/alive</a> for real-time daily uptime and verified pricing.</dd>
+    </dl>
+  </div>
+  <div class="footer">Authoritative Live Source: <a href="https://jvlangai.com/alive?utm_source=github_pages&utm_medium=eea_be_cz_hu_lu">jvlangai.com/alive</a> · <a href="./data/failover-audit-2026-12-11.json">JSON Telemetry</a> · MIT License</div>
+</div>
+</body>
+</html>

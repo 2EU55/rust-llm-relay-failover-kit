@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "canonical": "https://jvlangai.com/alive?utm_source=github_pages&utm_medium=json_snapshot&utm_campaign=rust_failover_kit",
+  "summary": {
+    "monitored": 775,
+    "online": 360,
+    "onlineRatePct": 46.5,
+    "recentDown": 2,
+    "warn3dPlus": 413,
+    "warnRatePct": 53.3
+  },
+  "failoverSla": {
+    "single92Pct": 92,
+    "dual92Pct": 99.36,
+    "triple92Pct": 99.9488
+  },
+  "eeaCountries": [
+    {
+      "code": "LU",
+      "country": "Luxembourg",
+      "vatPct": 17,
+      "vatName": "TVA",
+      "effectiveMarkupPct": 19.93,
+      "windsurf200Usd": 239.85
+    },
+    {
+      "code": "BE",
+      "country": "Belgium",
+      "vatPct": 21,
+      "vatName": "BTW/TVA",
+      "effectiveMarkupPct": 24.03,
+      "windsurf200Usd": 248.05
+    },
+    {
+      "code": "CZ",
+      "country": "Czechia",
+      "vatPct": 21,
+      "vatName": "DPH",
+      "effectiveMarkupPct": 24.03,
+      "windsurf200Usd": 248.05
+    },
+    {
+      "code": "HU",
+      "country": "Hungary",
+      "vatPct": 27,
+      "vatName": "ÁFA",
+      "effectiveMarkupPct": 30.18,
+      "windsurf200Usd": 260.35
+    }
+  ],
+  "sampleStableRelays": [
+    {
+      "name": "KFC V50 API",
+      "quotes": 7355,
+      "verifyUrl": "https://jvlangai.com/go/kfcv50-link?utm_source=rust_failover_kit"
+    },
+    {
+      "name": "数标标API",
+      "quotes": 3998,
+      "verifyUrl": "https://jvlangai.com/go/api-ai-gaochao-cn?utm_source=rust_failover_kit"
+    },
+    {
+      "name": "Apilio",
+      "quotes": 3008,
+      "verifyUrl": "https://jvlangai.com/go/api-apilio-ai?utm_source=rust_failover_kit"
+    },
+    {
+      "name": "api中转 (supxh)",
+      "quotes": 1120,
+      "verifyUrl": "https://jvlangai.com/go/api-supxh-xin?utm_source=rust_failover_kit"
+    },
+    {
+      "name": "WellAPI",
+      "quotes": 940,
+      "verifyUrl": "https://jvlangai.com/go/wellapi-ai?utm_source=rust_failover_kit"
+    }
+  ],
+  "note": "Relays go offline or change exchange rates daily. Always verify live green-light status at https://jvlangai.com/alive before topping up."
+}

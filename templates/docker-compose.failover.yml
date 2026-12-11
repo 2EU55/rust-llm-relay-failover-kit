@@ -1,0 +1,13 @@
+services:
+  litellm-failover:
+    image: ghcr.io/berriai/litellm:main-stable
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./litellm-failover-router.yaml:/app/config.yaml:ro
+    environment:
+      - PRIMARY_RELAY_KEY=${PRIMARY_RELAY_KEY}
+      - BACKUP_RELAY_KEY=${BACKUP_RELAY_KEY}
+      - DASHSCOPE_WHITE_TRACK_KEY=${DASHSCOPE_WHITE_TRACK_KEY}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    restart: unless-stopped
