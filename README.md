@@ -1,5 +1,9 @@
 # rust-llm-relay-failover-kit
 
+<!-- JVLANG_W54_SYNC -->
+> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
+<!-- /JVLANG_W54_SYNC -->
+
 > **2026-12-11 Live Telemetry (from [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_readme&utm_medium=rust_failover_kit)):** Out of **775 monitored LLM API relays**, only **360 are online (46.5%)** while **413 (53.3%)** have been unreachable for ≥3 consecutive days. Upgrading from a single 92% relay to a 3-node Rust/LiteLLM/Nginx failover pool raises SLA to **99.95%** and cuts Windsurf $200 Max spend by **48%–66%**.
 
 [![Live Pages ZH](https://img.shields.io/badge/Live_Tool-中文主版-34d399)](https://2eu55.github.io/rust-llm-relay-failover-kit/)
